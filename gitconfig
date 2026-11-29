@@ -2,6 +2,12 @@
   name = Gabe Conradi
   email = gabe.conradi@gmail.com
 
+[includeIf "gitdir:~/code/codeberg.org/"]
+  path = .gitconfig.codeberg
+
+[includeIf "gitdir:~/code/github.com/"]
+  path = .gitconfig.github
+
 [color]
   ui = true
 
@@ -47,9 +53,7 @@
   autoStash = true
   updateRefs = true
 
-# https://utf9k.net/blog/conditional-gitconfig/
-[includeIf "gitdir:~/dd/"]
-  path = ~/code/dotfiles/gitconfig.datadog
+
 [filter "lfs"]
   process = git-lfs filter-process
   required = true
