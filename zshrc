@@ -93,12 +93,13 @@ bindkey '^X' create_completion
 
 [[ -f ~/.aliases ]] && source ~/.aliases
 
-# hook up ctrl-p on the line to launch vim's ctrlp
+# hook up ctrl-p on the line to launch vim's C-p binding (currently Ag)
 # make sure this runs after aliases are configured, so we use nvim if present
 # https://www.reddit.com/r/zsh/comments/2uyo2a/launch_vims_ctrlp_from_zsh/
 ctrlp() {
-  </dev/tty vim -c CtrlP
+  </dev/tty vim -c Ag
 }
+
 # Disabled because we have fzf ctrl-t+ctrl-r
 #zle -N ctrlp
 #bindkey "^p" ctrlp
@@ -224,10 +225,3 @@ fi
 ################################################################################
 # -- This block was injected automatically by letsgo (DO NOT REMOVE!)
 ################################################################################
-
-export PATH="$HOME/code/dotfiles/bin:$PATH"
-
-# opencode
-if [[ -d "$HOME/.opencode/bin" ]]; then
-  export PATH="$HOME/.opencode/bin:$PATH"
-fi
