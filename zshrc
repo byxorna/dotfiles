@@ -37,6 +37,8 @@ plugins=(
 # fix git prompt status: https://github.com/ohmyzsh/ohmyzsh/issues/12328#issuecomment-2042968705
 zstyle ':omz:alpha:lib:git' async-prompt no
 
+CUSTOM_ZSH_DOTFILES_REL_DIR=code/github.com/byxorna/dotfiles
+
 if [[ -r ~/.oh-my-zsh ]] ; then
   export ZSH="$HOME/.oh-my-zsh"
   source $ZSH/oh-my-zsh.sh
@@ -48,14 +50,14 @@ else
     sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" <&-
     # the installer is bossy and overwrites our local config, so ensure
     echo -n "linking .zshrc to ~/code/dotfiles/zshrc"
-    ln -sfn ~/code/dotfiles/zshrc ~/.zshrc
+    ln -sfn ~/$CUSTOM_ZSH_DOTFILES_REL_DIR/zshrc ~/.zshrc
     source ~/.zshrc
   fi
 fi
 
 for f in zsh/themes/byxorna.zsh-theme ; do
-  if [[ -r ~/code/dotfiles/$f ]] ; then
-    source $HOME/code/dotfiles/$f
+  if [[ -r ~/$CUSTOM_ZSH_DOTFILES_REL_DIR/$f ]] ; then
+    source $HOME/$CUSTOM_ZSH_DOTFILES_REL_DIR/$f
   fi
 done
 ## vi bindings
