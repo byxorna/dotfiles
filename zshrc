@@ -102,9 +102,12 @@ ctrlp() {
   </dev/tty vim -c Ag
 }
 
-# Disabled because we have fzf ctrl-t+ctrl-r
-#zle -N ctrlp
-#bindkey "^p" ctrlp
+zle -N ctrlp
+# ctrl-p will launch ctrlp() function
+bindkey "^p" ctrlp
+
+# ctrl-t looks for files in current directory with fzf
+# ctrl-r reverse history searches
 
 
 webkit-timestamp-ago() {
