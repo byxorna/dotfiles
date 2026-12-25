@@ -60,6 +60,14 @@ function real_time() {
     echo "${color}${time}${color_reset}";
 }
 
+function host() {
+    if [[ "$OSTYPE" == "linux-gnu" ]]; then
+        hostnamectl hostname
+    elif [[ "$OSTYPE" == "darwin"* ]]; then
+        scutil --get ComputerName
+    fi
+}
+
 
 # directory
 function directory() {
@@ -230,4 +238,4 @@ display_k8s_context() {
 }
 
 # prompt
-PROMPT='$(real_time) $(directory) $(display_k8s_context)$(git_status)$(command_status) ';
+PROMPT='$(real_time) $(host) $(directory) $(display_k8s_context)$(git_status)$(command_status) ';
